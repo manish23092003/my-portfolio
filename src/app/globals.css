@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Fonts ── */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* ── Surface & Background ── */
+  --color-surface-canvas: #FAFAFA;
+  --color-surface: #f9f9fa;
+  --color-surface-dim: #dadadb;
+  --color-surface-bright: #f9f9fa;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f3f4;
+  --color-surface-container: #eeeeef;
+  --color-surface-container-high: #e8e8e9;
+  --color-surface-container-highest: #e2e2e3;
+
+  /* ── Text & Surface-on ── */
+  --color-on-surface: #1a1c1d;
+  --color-on-surface-variant: #47464b;
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-secondary: #5d5e66;
+  --color-on-secondary: #ffffff;
+  --color-text-muted: #A1A1AA;
+
+  /* ── Accents ── */
+  --color-terminal-success: #22C55E;
+  --color-hairline-border: #E4E4E7;
+  --color-primary-container: #1b1b1e;
+  --color-on-primary-container: #858387;
+  --color-secondary-container: #e3e1ec;
+  --color-on-secondary-container: #63646c;
+  --color-outline: #77767b;
+  --color-outline-variant: #c8c5cb;
+  --color-inverse-surface: #2f3132;
+  --color-inverse-on-surface: #f0f1f2;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  /* ── Spacing ── */
+  --spacing-margin: 1.25rem;
+  --spacing-margin-desktop: 4rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-desktop: 2.5rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.75rem;
+  --spacing-space-xl: 3rem;
+  --spacing-space-2xl: 5rem;
+}
+
+/* ── Base Resets ── */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-surface-canvas);
+  color: var(--color-on-surface);
+  overscroll-behavior: none;
+}
+
+::selection {
+  background-color: var(--color-surface-container-high);
+  color: var(--color-primary);
+}
+
+/* Scrollbar hide */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Pulse animation for status dots ── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
