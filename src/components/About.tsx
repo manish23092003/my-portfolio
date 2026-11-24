@@ -19,16 +19,16 @@ export default function About() {
           </h2>
         </div>
         <span className="font-mono text-[11px] font-medium text-text-muted hidden sm:inline">
-          [ ENGINEERING ETHOS ]
+          [ ENGINEERING ETHOS &amp; BACKGROUND ]
         </span>
         <span className="font-mono text-[11px] font-medium text-text-muted sm:hidden">
-          Ethos
+          Background
         </span>
       </div>
 
       {/* 2-Column Editorial Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
-        {/* Left: Quote + Foundation Box */}
+        {/* Left: Quote + Education Foundation Box */}
         <div className="lg:col-span-5 flex flex-col gap-space-md">
           <blockquote className="font-sans text-[17px] md:text-[18px] font-normal text-primary leading-snug">
             {aboutQuote}
@@ -37,13 +37,30 @@ export default function About() {
             <span className="font-mono text-[11px] font-medium text-text-muted uppercase tracking-wider">
               {aboutFoundation.label}
             </span>
-            <p className="font-sans text-[13px] text-on-surface leading-relaxed">
-              {aboutFoundation.text}
-            </p>
+            <div className="flex flex-col gap-1 text-[13px] pt-1">
+              <span className="font-sans text-primary font-medium">
+                {aboutFoundation.degree}
+              </span>
+              <span className="font-sans text-on-surface-variant text-[12px]">
+                {aboutFoundation.branch}
+              </span>
+              <span className="font-sans text-on-surface-variant text-[12px]">
+                {aboutFoundation.institution}
+              </span>
+              <div className="flex items-center gap-space-sm font-mono text-[11px] text-text-muted pt-1">
+                <span>{aboutFoundation.duration}</span>
+                <span>•</span>
+                <span className="text-primary font-medium">{aboutFoundation.cgpa}</span>
+              </div>
+              <div className="mt-2 pt-2 border-t border-hairline-border/60 flex items-center gap-1.5 font-mono text-[11px] text-on-surface">
+                <span className="w-1.5 h-1.5 rounded-full bg-terminal-success" />
+                <span>{aboutFoundation.certification}</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Right: Authentic Background & Journey Narrative */}
+        {/* Right: Authentic Background Prose */}
         <div className="lg:col-span-7 flex flex-col gap-space-md font-sans text-[15px] text-on-surface-variant leading-relaxed">
           {aboutParagraphs.map((p, i) => (
             <p key={i}>{p}</p>

@@ -47,17 +47,16 @@ export default function Contact() {
           </p>
           {/* Status Indicator */}
           <div className="flex items-center gap-space-xs text-[13px] pt-space-xs">
-            <span className="w-2 h-2 rounded-full bg-terminal-success flex-shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-terminal-success flex-shrink-0 animate-pulse-dot" />
             <span className="text-on-surface font-medium">
               {contactInfo.statusText}
             </span>
           </div>
         </div>
 
-        {/* Right: Email Box */}
+        {/* Right: Direct Transmission Email Box */}
         <div className="lg:col-span-5 flex flex-col gap-space-md">
-          {/* Interactive Email Box */}
-          <div className="p-space-md bg-surface-container-low rounded-sm flex flex-col gap-space-sm">
+          <div className="p-space-md bg-surface-container-low rounded-sm flex flex-col gap-space-sm border border-hairline-border/50">
             <span className="font-mono text-[11px] font-medium text-text-muted uppercase tracking-wider">
               Direct Transmission
             </span>
@@ -78,14 +77,14 @@ export default function Contact() {
               </button>
             </div>
             <a
-              className="w-full text-center py-2.5 px-4 rounded-sm bg-primary text-on-primary font-mono text-[13px] font-medium tracking-wide hover:opacity-90 transition-opacity"
+              className="w-full text-center py-2.5 px-4 rounded-sm bg-primary text-on-primary font-mono text-[13px] font-medium tracking-wide hover:opacity-90 transition-opacity cursor-pointer"
               href={`mailto:${personalInfo.email}`}
             >
               Send Direct Email
             </a>
           </div>
 
-          {/* Secondary Links */}
+          {/* Social Links */}
           <div className="flex items-center justify-between px-space-xs text-[13px] pt-space-xs border-t border-hairline-border">
             <ContactLink href={personalInfo.github} label="GitHub Profile" />
             <ContactLink href={personalInfo.linkedin} label="LinkedIn Network" />
@@ -99,7 +98,7 @@ export default function Contact() {
 function ContactLink({ href, label }: { href: string; label: string }) {
   return (
     <a
-      className="font-mono text-[11px] font-medium text-primary hover:text-secondary flex items-center gap-1 group"
+      className="font-mono text-[11px] font-medium text-primary hover:text-secondary flex items-center gap-1 group cursor-pointer"
       href={href}
       target="_blank"
       rel="noopener noreferrer"

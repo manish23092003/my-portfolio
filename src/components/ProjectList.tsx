@@ -65,18 +65,22 @@ function ProjectItem({ project }: { project: Project }) {
                 ↗
               </span>
             </a>
-            <span className="text-text-muted/40 font-mono text-xs">/</span>
-            <a
-              className="font-mono text-[11px] font-medium text-text-muted hover:text-primary flex items-center gap-0.5 group/link cursor-pointer"
-              href={project.githubLink.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{project.githubLink.label}</span>
-              <span className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform">
-                ↗
-              </span>
-            </a>
+            {project.githubLink && (
+              <>
+                <span className="text-text-muted/40 font-mono text-xs">/</span>
+                <a
+                  className="font-mono text-[11px] font-medium text-text-muted hover:text-primary flex items-center gap-0.5 group/link cursor-pointer"
+                  href={project.githubLink.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{project.githubLink.label}</span>
+                  <span className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform">
+                    ↗
+                  </span>
+                </a>
+              </>
+            )}
           </div>
         </div>
 

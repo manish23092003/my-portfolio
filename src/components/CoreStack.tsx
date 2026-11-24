@@ -2,10 +2,10 @@ import { coreStack } from "@/lib/data";
 
 const stackIcons: Record<string, string> = {
   Java: "☕",
-  "JavaScript (ES6+)": "{JS}",
+  JavaScript: "{JS}",
   React: "⚛",
   "Node.js": "⬢",
-  Express: "⚡",
+  "Express.js": "⚡",
   SQL: "🗄",
   MongoDB: "🍃",
   "Git & GitHub": "⌥",

@@ -9,7 +9,7 @@ export default function Hero() {
         <div className="relative w-14 h-14 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0 shadow-sm border border-hairline-border">
           <Image
             src="/avatar.jpg"
-            alt="Manish profile portrait"
+            alt={`${personalInfo.name} profile portrait`}
             width={56}
             height={56}
             className="w-full h-full object-cover grayscale-[15%] contrast-[1.05]"
@@ -20,7 +20,7 @@ export default function Hero() {
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface w-fit">
             <span className="w-1.5 h-1.5 rounded-full bg-terminal-success animate-pulse-dot" />
             <span className="font-mono text-[11px] text-on-surface-variant font-medium">
-              Available for new opportunities
+              {personalInfo.availability}
             </span>
           </div>
           <span className="font-mono text-[11px] text-text-muted">
@@ -29,12 +29,12 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Desktop Status Meta Bar (no coordinates, clean authentic status) */}
+      {/* Desktop Status Meta Bar */}
       <div className="hidden md:flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-hairline-border">
         <div className="flex items-center gap-space-xs">
           <span className="w-2 h-2 rounded-full bg-terminal-success animate-pulse-dot" />
           <span className="font-mono text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">
-            Available for new opportunities — {personalInfo.location}
+            {personalInfo.availability} — {personalInfo.location}
           </span>
         </div>
         <span className="font-mono text-[11px] font-medium text-text-muted">
@@ -53,7 +53,7 @@ export default function Hero() {
             <h1 className="font-sans text-[36px] md:text-[56px] font-semibold text-primary tracking-tight leading-[44px] md:leading-[64px]">
               Hi, I&apos;m {personalInfo.name}.
             </h1>
-            <p className="font-sans text-[18px] md:text-[22px] font-medium md:font-normal text-secondary tracking-tight leading-[26px] md:leading-[30px]">
+            <p className="font-sans text-[17px] md:text-[20px] font-medium md:font-normal text-secondary tracking-tight leading-[26px] md:leading-[28px]">
               {personalInfo.role}
             </p>
           </div>
@@ -61,7 +61,7 @@ export default function Hero() {
             {personalInfo.introduction}
           </p>
 
-          {/* Social Links Row (Email, GitHub, LinkedIn only - X.com removed) */}
+          {/* Social Links Row */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-[13px] text-primary pt-space-xs">
             <SocialLink href={`mailto:${personalInfo.email}`} label="Email" />
             <Separator />
@@ -71,12 +71,12 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Portrait + Authentic Highlights */}
+        {/* Right Column: Portrait + Real Metadata */}
         <div className="hidden lg:flex lg:col-span-4 flex-col gap-space-md">
           <div className="relative w-full aspect-square max-w-[240px] bg-surface-container-low overflow-hidden rounded border border-hairline-border group">
             <Image
               src="/portrait.jpg"
-              alt="Portrait of Manish, Software Engineer"
+              alt={`Portrait of ${personalInfo.name}, Software Engineer`}
               width={240}
               height={240}
               className="w-full h-full object-cover grayscale contrast-105 group-hover:grayscale-0 transition-all duration-500"
@@ -85,9 +85,10 @@ export default function Hero() {
           </div>
           {/* Authentic Metadata Badges */}
           <div className="flex flex-col gap-space-xs pt-space-xs max-w-[240px]">
-            <MetaRow label="DEGREE" value={personalInfo.degree} />
-            <MetaRow label="FOCUS" value={personalInfo.focus} />
-            <MetaRow label="STATUS" value="Available for Work" />
+            <MetaRow label="DEGREE" value="B.E. Information Science" />
+            <MetaRow label="COLLEGE" value="SMVIT Bengaluru (VTU)" />
+            <MetaRow label="ACADEMICS" value="8.51 CGPA (2022–2026)" />
+            <MetaRow label="STATUS" value={personalInfo.availability} />
           </div>
         </div>
       </div>

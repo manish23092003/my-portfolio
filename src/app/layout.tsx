@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
+import { siteConfig } from "@/lib/data";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -20,20 +22,21 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Manish — Software Engineer & Full Stack Developer",
-  description:
-    "Building thoughtful digital products and scalable web applications. Focused on architectural simplicity, micro-typography, and high-throughput systems.",
+  title: siteConfig.title,
+  description: siteConfig.description,
   keywords: [
+    "Manish Soni",
     "Software Engineer",
+    "Java Backend Developer",
     "Full Stack Developer",
-    "Manish",
     "React",
     "Node.js",
     "Java",
-    "Distributed Systems",
+    "REST APIs",
+    "SMVIT",
     "Portfolio",
   ],
-  authors: [{ name: "Manish" }],
+  authors: [{ name: siteConfig.name }],
 };
 
 export default function RootLayout({
