@@ -6,7 +6,7 @@ export const siteConfig = {
   name: "Manish",
   title: "Manish — Software Engineer & Full Stack Developer",
   description:
-    "Building thoughtful digital products and scalable web applications. Focused on software engineering, backend development and high-throughput systems.",
+    "I build practical digital products, backend applications and AI-powered solutions. Interested in Java development, scalable APIs and creating software that solves real-world problems.",
   url: "https://manishsoni.dev",
 };
 
@@ -15,16 +15,14 @@ export const personalInfo = {
   role: "Software Engineer & Full Stack Developer",
   eyebrow: "Software Engineering",
   location: "Bangalore, IN / Remote",
-  coordinates: "LOC // 12.9716° N, 77.5946° E",
   degree: "B.E. Information Science",
-  shipped: "5+ Production Systems",
-  discipline: "Full Stack & Distributed",
+  focus: "Java & Full Stack Development",
+  availability: "Bangalore, IN / Remote",
   email: "manishsoni3562@gmail.com",
   github: "https://github.com/manishsoni",
   linkedin: "https://linkedin.com/in/manishsoni",
-  x: "https://x.com",
   introduction:
-    "Building thoughtful digital products and scalable web applications. Focused on architectural simplicity, micro-typography, and high-throughput systems.",
+    "I build practical digital products, backend applications and AI-powered solutions. Interested in Java development, scalable APIs and creating software that solves real-world problems.",
 };
 
 export interface Project {
@@ -33,6 +31,7 @@ export interface Project {
   category: string;
   description: string;
   technologies: string[];
+  image: string;
   primaryLink: { label: string; url: string };
   githubLink: { label: string; url: string };
 }
@@ -43,50 +42,55 @@ export const projects: Project[] = [
     title: "NeuraChat",
     category: "Production",
     description:
-      "AI-powered real-time chat application. Built with a high-concurrency messaging interface featuring streaming LLM responses, vector search context retrieval, and end-to-end latency optimizations.",
+      "AI-powered real-time chat application with streaming LLM responses, vector context retrieval, and low-latency WebSockets.",
     technologies: ["React", "Node.js", "WebSockets", "OpenAI API", "Redis", "Tailwind CSS"],
-    primaryLink: { label: "Live Demo", url: "#" },
-    githubLink: { label: "GitHub Code", url: "#" },
+    image: "/projects/neurachat.svg",
+    primaryLink: { label: "Live Demo", url: "https://neurachat.vercel.app" },
+    githubLink: { label: "GitHub Code", url: "https://github.com/manishsoni/neurachat" },
   },
   {
     number: "02",
     title: "HabitHero",
     category: "Live App",
     description:
-      "AI accountability & habit tracking companion. Intelligent routine builder featuring natural language check-ins, adaptive streaks, and behavioral nudge algorithms designed for sustained user retention.",
+      "AI habit tracking and daily accountability companion featuring natural language routine check-ins and adaptive streak analytics.",
     technologies: ["React Native", "Express", "MongoDB", "TypeScript", "LangChain"],
-    primaryLink: { label: "Case Study", url: "#" },
-    githubLink: { label: "GitHub Code", url: "#" },
+    image: "/projects/habithero.svg",
+    primaryLink: { label: "Live App", url: "https://habithero.vercel.app" },
+    githubLink: { label: "GitHub Code", url: "https://github.com/manishsoni/habithero" },
   },
   {
     number: "03",
     title: "RivalRadar",
     category: "Architecture",
     description:
-      "Competitive intelligence & market monitoring engine. Automated scraping and diff-analysis pipeline capturing competitor feature releases, pricing pivots, and public sentiment shifts in real time.",
+      "Automated market monitoring and competitor tracking engine featuring scheduled scraping pipelines, DOM diff analysis, and event notifications.",
     technologies: ["Java", "Spring Boot", "PostgreSQL", "Docker", "AWS Lambda"],
-    primaryLink: { label: "Architecture Spec", url: "#" },
-    githubLink: { label: "GitHub Code", url: "#" },
+    image: "/projects/rivalradar.svg",
+    primaryLink: { label: "Architecture Spec", url: "https://github.com/manishsoni/rivalradar#architecture" },
+    githubLink: { label: "GitHub Code", url: "https://github.com/manishsoni/rivalradar" },
   },
   {
     number: "04",
     title: "AgentFlow",
     category: "Alpha",
     description:
-      "Autonomous multi-agent workflow orchestrator. Directed acyclic graph (DAG) workflow builder connecting autonomous tools, evaluation checkpoints, and human-in-the-loop triggers with fault-tolerant execution.",
+      "Autonomous workflow builder for multi-agent DAG execution, human-in-the-loop triggers, and automated tool calling with fault-tolerant execution.",
     technologies: ["Next.js", "Node.js", "Python", "SQL", "Temporal"],
-    primaryLink: { label: "View Prototype", url: "#" },
-    githubLink: { label: "GitHub Code", url: "#" },
+    image: "/projects/agentflow.svg",
+    primaryLink: { label: "View Prototype", url: "https://agentflow-demo.vercel.app" },
+    githubLink: { label: "GitHub Code", url: "https://github.com/manishsoni/agentflow" },
   },
   {
     number: "05",
     title: "Copy Unlocker",
     category: "Store Verified",
     description:
-      "Lightweight browser productivity extension. Manifest V3 extension re-enabling selection, right-click, and contextual copying on artificially restricted web documentation and proprietary code viewers.",
+      "Lightweight Manifest V3 browser extension restoring selection, copy, and contextual actions on restricted developer documentation and code viewers.",
     technologies: ["JavaScript", "Web Extensions API", "DOM Injection", "Manifest V3"],
-    primaryLink: { label: "Chrome Web Store", url: "#" },
-    githubLink: { label: "GitHub Code", url: "#" },
+    image: "/projects/copyunlocker.svg",
+    primaryLink: { label: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/copy-unlocker" },
+    githubLink: { label: "GitHub Code", url: "https://github.com/manishsoni/copy-unlocker" },
   },
 ];
 
@@ -97,35 +101,51 @@ export interface StackItem {
 }
 
 export const coreStack: StackItem[] = [
-  { name: "Java", tag: "JVM", description: "Core backends, concurrency & Spring architecture" },
+  {
+    name: "Java",
+    tag: "JVM",
+    description: "Robust backend services, OOP architecture & Spring Boot microservices",
+  },
   {
     name: "JavaScript (ES6+)",
     tag: "LANG",
-    description: "Modern asynchronous execution, DOM & engine internals",
+    description: "Modern asynchronous execution, ES6+ features & browser DOM APIs",
   },
-  { name: "React", tag: "UI", description: "Component composition, state machines & Next.js" },
+  {
+    name: "React",
+    tag: "UI",
+    description: "Component architecture, state management, custom hooks & Next.js",
+  },
   {
     name: "Node.js",
     tag: "SRV",
-    description: "Event loops, streaming streams & service gateways",
+    description: "Non-blocking event loop, asynchronous I/O & scalable server development",
   },
-  { name: "Express", tag: "API", description: "REST routing, middleware pipelines & auth" },
   {
-    name: "PostgreSQL",
+    name: "Express",
+    tag: "API",
+    description: "RESTful routing, middleware pipelines & secure authentication endpoints",
+  },
+  {
+    name: "SQL",
     tag: "RDBMS",
-    description: "ACID guarantees, indexing strategies & complex joins",
+    description: "Relational modeling, schema design, ACID compliance & query optimization",
   },
   {
     name: "MongoDB",
     tag: "NOSQL",
-    description: "Flexible document models, aggregation pipelines",
+    description: "Document data models, collections & high-throughput aggregation pipelines",
   },
   {
     name: "Git & GitHub",
     tag: "VCS",
-    description: "Trunk-based workflow, CI actions & PR reviews",
+    description: "Branching workflows, semantic commits, PR reviews & team collaboration",
   },
-  { name: "AWS", tag: "CLOUD", description: "EC2, S3, Lambda, cloud orchestration" },
+  {
+    name: "AWS",
+    tag: "CLOUD",
+    description: "EC2 virtual servers, S3 asset storage, Lambda serverless & cloud basics",
+  },
 ];
 
 export interface JourneyItem {
@@ -142,29 +162,29 @@ export const journey: JourneyItem[] = [
     tag: "Engineering",
     title: "Full Stack Software Engineering",
     description:
-      "Designing production microservices, resilient APIs, and full-stack web applications with high concurrency guarantees. Investigating edge caching, streaming response orchestration, and real-time state synchronization.",
+      "Designing resilient APIs, backend microservices, and full-stack web applications. Focusing on Java server development, streaming LLM integrations, and reliable database architectures.",
   },
   {
     period: "2023 – 2024",
     tag: "Ship Cycles",
     title: "Product Deploys (HabitHero & Copy Unlocker)",
     description:
-      "Shipped an AI habit companion and a browser productivity extension with active daily users and automated store release cycles. Built user telemetry, prompt chaining, and streamlined Chrome extension deployment pipelines.",
+      "Shipped an AI habit companion and a Chrome productivity extension with real users. Implemented prompt chaining, user telemetry, and automated Chrome Web Store deployments.",
   },
   {
     period: "2022 – 2023",
     tag: "Sprints",
     title: "Hackathons & Open Source",
     description:
-      "Featured builder & rapid prototyping. Participated in intense developer hackathons building autonomous agent prototypes, contributing pull requests to community repos, and exploring early vector database bindings.",
+      "Rapid prototyping at builder sprints and developer hackathons. Contributed to open-source developer tooling, built multi-agent prototypes, and worked with modern API ecosystems.",
   },
   {
     period: "Foundational",
     tag: "Academics",
     title: "Bachelor of Engineering (B.E.)",
-    subtitle: "Information Science and Engineering (ISE)",
+    subtitle: "Information Science and Engineering (ISE), SMVIT Bengaluru",
     description:
-      "Comprehensive curriculum focused on Data Structures, Algorithms, Operating Systems, Database Management Systems (DBMS), and Computer Network Systems. Built strong foundations in complexity analysis and systems programming.",
+      "Comprehensive curriculum focused on Data Structures, Algorithms, Operating Systems, Database Management Systems (DBMS), and Computer Networks. Strong foundations in computational theory and systems programming.",
   },
 ];
 
@@ -176,7 +196,7 @@ export interface CompetencyCategory {
 
 export const competencies: CompetencyCategory[] = [
   {
-    title: "Backend",
+    title: "Backend Development",
     icon: "dns",
     skills: [
       "Java / Spring Boot",
@@ -188,7 +208,7 @@ export const competencies: CompetencyCategory[] = [
     ],
   },
   {
-    title: "Frontend",
+    title: "Frontend Development",
     icon: "desktop_windows",
     skills: [
       "React & Next.js",
@@ -200,15 +220,15 @@ export const competencies: CompetencyCategory[] = [
     ],
   },
   {
-    title: "Data & Persistence",
+    title: "Databases & Persistence",
     icon: "database",
     skills: [
-      "PostgreSQL & SQL Query Tuning",
+      "SQL Query Optimization",
+      "PostgreSQL Relational Design",
       "MongoDB Document Schemas",
-      "Redis Memory Caching & Pub/Sub",
-      "Vector Store Context Retrieval",
-      "Database Indexing & Migration",
-      "Transactional Boundaries",
+      "Redis Caching & Pub/Sub",
+      "Database Indexing Strategies",
+      "ACID Transactional Integrity",
     ],
   },
   {
@@ -217,60 +237,60 @@ export const competencies: CompetencyCategory[] = [
     skills: [
       "WebSockets (Bidirectional Sync)",
       "LLM Streaming (Server-Sent Events)",
-      "RESTful Conventions & OpenAPIs",
+      "RESTful Standards & OpenAPI",
       "Webhooks & Ingestion Endpoints",
       "Rate Limiting & Backpressure",
     ],
   },
   {
-    title: "DevOps & Infra",
+    title: "DevOps & Infrastructure",
     icon: "terminal",
     skills: [
       "Docker & Containerization",
       "AWS (EC2, S3, Lambda)",
       "Git, GitHub Actions & CI/CD",
       "Linux Shell Scripting & Bash",
-      "Postman / Newman Test Suites",
+      "Postman API Testing",
     ],
   },
   {
     title: "Software Practices",
     icon: "verified",
     skills: [
-      "Test-Driven Principles (TDD)",
+      "Object-Oriented Design (OOP)",
       "Code Reviews & Semantic Commits",
-      "Continuous Performance Profiling",
-      "Error Boundary Design",
+      "Error Handling & Resilient Code",
+      "Defensive Programming",
       "Clean Documentation Architecture",
     ],
   },
 ];
 
 export const aboutQuote =
-  "\u201CI prize architectural simplicity over unneeded abstraction. The best code is verifiable, unpretentious, and resilient.\u201D";
+  "\u201CI believe in writing simple, maintainable software that solves actual problems. Good code is readable, tested, and built with long-term reliability in mind.\u201D";
 
 export const aboutFoundation = {
-  label: "Core Foundations",
-  text: "Formal training in Information Science and Engineering (ISE). Emphasis on memory layout, network topologies, and operational rigor.",
+  label: "Academic Foundation",
+  text: "Information Science and Engineering (ISE) graduate from SMVIT Bengaluru. Focused on foundational computing: data structures, relational databases, networking, and system design.",
 };
 
 export const aboutParagraphs = [
-  "I am a software engineer with a formal foundation in Information Science and Engineering (ISE). My work sits at the intersection of robust backend infrastructure and responsive, intentional client interfaces.",
-  "Whether it\u2019s architecting streaming LLM pipelines, tuning Postgres queries for high-volume transactions, or crafting minimal browser extensions, my engineering approach centers on pragmatic, maintainable, and verifiable solutions.",
-  "When not programming, I study distributed systems papers, participate in builder sprints, and experiment with ergonomic developer tooling.",
+  "My path into software engineering began with curiosity about how complex web services handle scale, data integrity, and reliability behind the scenes. Studying Information Science and Engineering gave me a solid grounding in algorithms, operating systems, and computer networks.",
+  "Over the course of my degree and practical building, I focused on applying these fundamentals to real applications. I specialize in Java backend development and modern full-stack web applications with React and Node.js—building dependable REST APIs, efficient database schemas, and clean, responsive user interfaces.",
+  "I enjoy building software that solves practical everyday problems, whether it's an AI-powered conversational application, a competitor tracking engine, or a browser extension that streamlines documentation reading for engineers.",
 ];
 
 export const aboutBadges = [
-  "Systems Architecture",
-  "Product Sensibility",
-  "High Concurrency",
+  "Backend Engineering",
+  "Practical Architecture",
+  "Clean Code Standards",
 ];
 
 export const contactInfo = {
   heading: "Let\u2019s build something remarkable together.",
   description:
     "Whether you are exploring a technical partnership, need a full stack engineer for a high-leverage product, or simply want to chat systems design\u2014my inbox is always open.",
-  statusText: "Currently considering full-time roles & high-impact consults.",
+  statusText: "Currently open to software engineering opportunities & high-impact projects.",
 };
 
 export const navLinks = [

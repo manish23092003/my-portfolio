@@ -6,12 +6,34 @@ import { navLinks, personalInfo } from "@/lib/data";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Read stored dark mode preference or system default
+    const stored = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (stored === "dark" || (!stored && prefersDark)) {
+      document.documentElement.classList.add("dark");
+      setIsDark(true);
+    }
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const toggleDarkMode = () => {
+    if (document.documentElement.classList.contains("dark")) {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+      setIsDark(false);
+    } else {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+      setIsDark(true);
+    }
+  };
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -24,9 +46,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 w-full z-50 transition-shadow duration-200 ${
+      className={`fixed top-0 left-0 right-0 w-full z-40 transition-all duration-200 ${
         scrolled
-          ? "bg-surface-canvas/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
+          ? "bg-surface-canvas/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-hairline-border/50"
           : "bg-surface-canvas/90 backdrop-blur-md"
       }`}
     >
@@ -49,7 +71,7 @@ export default function Navbar() {
             </span>
           </a>
           {/* Availability Badge */}
-          <div className="hidden sm:flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-low">
+          <div className="hidden sm:flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-low border border-hairline-border/50">
             <span className="w-1.5 h-1.5 rounded-full bg-terminal-success animate-pulse-dot" />
             <span className="font-mono text-[11px] font-medium tracking-wide text-on-surface-variant">
               Available for new opportunities
@@ -57,26 +79,46 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Center: Desktop Navigation */}
+        {/* Center: Desktop Navigation with subtle hover effects */}
         <nav className="hidden md:flex items-center gap-space-lg">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleNav(e, link.href)}
-              className="font-sans text-[13px] text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
+              className="font-sans text-[13px] text-on-surface-variant hover:text-primary transition-colors cursor-pointer relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-primary hover:after:w-full after:transition-all after:duration-200"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Right: Avatar / Mobile menu toggle */}
-        <div className="flex items-center gap-space-md">
+        {/* Right: Dark mode toggle & mobile hamburger */}
+        <div className="flex items-center gap-space-sm sm:gap-space-md">
+          {/* Functional Dark Mode Toggle */}
+          <button
+            onClick={toggleDarkMode}
+            className="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Toggle dark mode"
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {isDark ? (
+              // Sun icon
+              <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+              </svg>
+            ) : (
+              // Moon icon
+              <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+              </svg>
+            )}
+          </button>
+
           {/* Mobile menu toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors"
+            className="md:hidden w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             <svg className="w-4 h-4 text-on-surface" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -87,6 +129,7 @@ export default function Navbar() {
               )}
             </svg>
           </button>
+
           {/* Avatar icon */}
           <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
             <svg className="w-4 h-4 text-on-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

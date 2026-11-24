@@ -29,7 +29,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Desktop Status Meta Bar (hidden on mobile, matches desktop screenshot) */}
+      {/* Desktop Status Meta Bar (no coordinates, clean authentic status) */}
       <div className="hidden md:flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-hairline-border">
         <div className="flex items-center gap-space-xs">
           <span className="w-2 h-2 rounded-full bg-terminal-success animate-pulse-dot" />
@@ -38,7 +38,7 @@ export default function Hero() {
           </span>
         </div>
         <span className="font-mono text-[11px] font-medium text-text-muted">
-          {personalInfo.coordinates}
+          Software Engineering Portfolio
         </span>
       </div>
 
@@ -61,35 +61,33 @@ export default function Hero() {
             {personalInfo.introduction}
           </p>
 
-          {/* Social Links Row */}
+          {/* Social Links Row (Email, GitHub, LinkedIn only - X.com removed) */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-[13px] text-primary pt-space-xs">
             <SocialLink href={`mailto:${personalInfo.email}`} label="Email" />
             <Separator />
             <SocialLink href={personalInfo.github} label="GitHub" external />
             <Separator />
             <SocialLink href={personalInfo.linkedin} label="LinkedIn" external />
-            <Separator />
-            <SocialLink href={personalInfo.x} label="X.com" external />
           </div>
         </div>
 
-        {/* Right Column: Portrait + Spec Highlights (Desktop) */}
+        {/* Right Column: Portrait + Authentic Highlights */}
         <div className="hidden lg:flex lg:col-span-4 flex-col gap-space-md">
           <div className="relative w-full aspect-square max-w-[240px] bg-surface-container-low overflow-hidden rounded border border-hairline-border group">
             <Image
               src="/portrait.jpg"
-              alt="Editorial portrait photograph of Manish, software engineer"
+              alt="Portrait of Manish, Software Engineer"
               width={240}
               height={240}
-              className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
+              className="w-full h-full object-cover grayscale contrast-105 group-hover:grayscale-0 transition-all duration-500"
               priority
             />
           </div>
-          {/* Highlight Badges */}
+          {/* Authentic Metadata Badges */}
           <div className="flex flex-col gap-space-xs pt-space-xs max-w-[240px]">
             <MetaRow label="DEGREE" value={personalInfo.degree} />
-            <MetaRow label="SHIPPED" value={personalInfo.shipped} />
-            <MetaRow label="DISCIPLINE" value={personalInfo.discipline} />
+            <MetaRow label="FOCUS" value={personalInfo.focus} />
+            <MetaRow label="STATUS" value="Available for Work" />
           </div>
         </div>
       </div>
@@ -108,7 +106,7 @@ function SocialLink({
 }) {
   return (
     <a
-      className="inline-flex items-center gap-1 font-mono text-[13px] font-medium text-primary hover:text-secondary transition-colors group"
+      className="inline-flex items-center gap-1 font-mono text-[13px] font-medium text-primary hover:text-secondary transition-colors group cursor-pointer"
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >

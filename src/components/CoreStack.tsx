@@ -6,7 +6,7 @@ const stackIcons: Record<string, string> = {
   React: "⚛",
   "Node.js": "⬢",
   Express: "⚡",
-  PostgreSQL: "🗄",
+  SQL: "🗄",
   MongoDB: "🍃",
   "Git & GitHub": "⌥",
   AWS: "☁",
@@ -33,12 +33,12 @@ export default function CoreStack() {
         </span>
       </div>
 
-      {/* Desktop Grid Presentation (3x3 with hairlines) */}
+      {/* Desktop 3-Column Grid with Hairlines */}
       <div className="hidden md:grid md:grid-cols-3 gap-px bg-hairline-border">
         {coreStack.map((item) => (
           <div
             key={item.name}
-            className="bg-surface-canvas p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-colors min-h-[110px]"
+            className="bg-surface-canvas p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-colors min-h-[115px]"
           >
             <div className="flex items-center justify-between">
               <span className="font-sans text-[15px] text-primary font-medium">
@@ -48,14 +48,14 @@ export default function CoreStack() {
                 {item.tag}
               </span>
             </div>
-            <span className="font-sans text-[13px] text-on-surface-variant">
+            <span className="font-sans text-[13px] text-on-surface-variant leading-relaxed">
               {item.description}
             </span>
           </div>
         ))}
       </div>
 
-      {/* Mobile Badge Presentation (3-column compact badges matching mobile reference) */}
+      {/* Mobile 3-Column Chip Grid */}
       <div className="grid grid-cols-3 gap-2 md:hidden">
         {coreStack.map((item) => (
           <div

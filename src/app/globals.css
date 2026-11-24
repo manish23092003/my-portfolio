@@ -6,26 +6,26 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* ── Atelier Monolith Color Tokens ── */
-  --color-surface-canvas: #FAFAFA;
-  --color-surface: #f9f9fa;
-  --color-surface-dim: #dadadb;
-  --color-surface-bright: #f9f9fa;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f3f3f4;
-  --color-surface-container: #eeeeef;
-  --color-surface-container-high: #e8e8e9;
-  --color-surface-container-highest: #e2e2e3;
+  --color-surface-canvas: var(--bg-canvas, #FAFAFA);
+  --color-surface: var(--bg-surface, #f9f9fa);
+  --color-surface-dim: var(--bg-dim, #dadadb);
+  --color-surface-bright: var(--bg-bright, #f9f9fa);
+  --color-surface-container-lowest: var(--bg-lowest, #ffffff);
+  --color-surface-container-low: var(--bg-low, #f3f3f4);
+  --color-surface-container: var(--bg-mid, #eeeeef);
+  --color-surface-container-high: var(--bg-high, #e8e8e9);
+  --color-surface-container-highest: var(--bg-highest, #e2e2e3);
 
-  --color-on-surface: #1a1c1d;
-  --color-on-surface-variant: #47464b;
-  --color-primary: #000000;
-  --color-on-primary: #ffffff;
-  --color-secondary: #5d5e66;
+  --color-on-surface: var(--text-base, #1a1c1d);
+  --color-on-surface-variant: var(--text-variant, #47464b);
+  --color-primary: var(--brand-primary, #000000);
+  --color-on-primary: var(--brand-on-primary, #ffffff);
+  --color-secondary: var(--text-secondary, #5d5e66);
   --color-on-secondary: #ffffff;
-  --color-text-muted: #A1A1AA;
+  --color-text-muted: var(--text-muted-color, #A1A1AA);
 
   --color-terminal-success: #22C55E;
-  --color-hairline-border: #E4E4E7;
+  --color-hairline-border: var(--border-hairline, #E4E4E7);
   --color-primary-container: #1b1b1e;
   --color-on-primary-container: #858387;
   --color-secondary-container: #e3e1ec;
@@ -44,23 +44,70 @@
   --spacing-space-2xl: 5rem;
 }
 
+/* ── Light Mode Root Tokens ── */
+:root {
+  --bg-canvas: #FAFAFA;
+  --bg-surface: #f9f9fa;
+  --bg-dim: #dadadb;
+  --bg-bright: #f9f9fa;
+  --bg-lowest: #ffffff;
+  --bg-low: #f3f3f4;
+  --bg-mid: #eeeeef;
+  --bg-high: #e8e8e9;
+  --bg-highest: #e2e2e3;
+  --text-base: #1a1c1d;
+  --text-variant: #47464b;
+  --brand-primary: #000000;
+  --brand-on-primary: #ffffff;
+  --text-secondary: #5d5e66;
+  --text-muted-color: #A1A1AA;
+  --border-hairline: #E4E4E7;
+}
+
+/* ── Dark Mode Editorial Theme Tokens ── */
+html.dark {
+  --bg-canvas: #09090B;
+  --bg-surface: #121215;
+  --bg-dim: #27272A;
+  --bg-bright: #18181B;
+  --bg-lowest: #000000;
+  --bg-low: #18181B;
+  --bg-mid: #27272A;
+  --bg-high: #3F3F46;
+  --bg-highest: #52525B;
+  --text-base: #FAFAFA;
+  --text-variant: #A1A1AA;
+  --brand-primary: #FFFFFF;
+  --brand-on-primary: #000000;
+  --text-secondary: #D4D4D8;
+  --text-muted-color: #71717A;
+  --border-hairline: #27272A;
+}
+
 /* ── Base Reset & Editorial Typography ── */
 html {
   scroll-behavior: smooth;
-  background-color: #FAFAFA;
+  background-color: var(--bg-canvas);
 }
 
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-base);
+  overscroll-behavior: none;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Reduced Motion Accessibility ── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-body {
-  background-color: #FAFAFA;
-  color: #1a1c1d;
-  overscroll-behavior: none;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Safe area padding utilities for mobile */

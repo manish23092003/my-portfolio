@@ -28,12 +28,12 @@ export default function About() {
 
       {/* 2-Column Editorial Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
-        {/* Left: Quote + Foundation */}
+        {/* Left: Quote + Foundation Box */}
         <div className="lg:col-span-5 flex flex-col gap-space-md">
           <blockquote className="font-sans text-[17px] md:text-[18px] font-normal text-primary leading-snug">
             {aboutQuote}
           </blockquote>
-          <div className="p-space-md bg-surface-container-low rounded-sm flex flex-col gap-space-xs">
+          <div className="p-space-md bg-surface-container-low rounded-sm flex flex-col gap-space-xs border border-hairline-border/50">
             <span className="font-mono text-[11px] font-medium text-text-muted uppercase tracking-wider">
               {aboutFoundation.label}
             </span>
@@ -43,7 +43,7 @@ export default function About() {
           </div>
         </div>
 
-        {/* Right: Bio paragraphs */}
+        {/* Right: Authentic Background & Journey Narrative */}
         <div className="lg:col-span-7 flex flex-col gap-space-md font-sans text-[15px] text-on-surface-variant leading-relaxed">
           {aboutParagraphs.map((p, i) => (
             <p key={i}>{p}</p>

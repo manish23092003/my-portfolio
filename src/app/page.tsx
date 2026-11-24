@@ -1,3 +1,4 @@
+import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProjectList from "@/components/ProjectList";
@@ -11,7 +12,8 @@ import MobileBottomNav from "@/components/MobileBottomNav";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAFAFA] text-[#1a1c1d]">
+    <div className="flex flex-col min-h-screen bg-surface-canvas text-on-surface">
+      <ScrollProgress />
       <Navbar />
 
       <main className="w-full pt-16 bg-surface-canvas flex-1 pb-20 md:pb-0">

@@ -89,7 +89,6 @@ export default function Contact() {
           <div className="flex items-center justify-between px-space-xs text-[13px] pt-space-xs border-t border-hairline-border">
             <ContactLink href={personalInfo.github} label="GitHub Profile" />
             <ContactLink href={personalInfo.linkedin} label="LinkedIn Network" />
-            <ContactLink href={personalInfo.x} label="X Feed" />
           </div>
         </div>
       </div>
