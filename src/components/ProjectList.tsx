@@ -6,7 +6,7 @@ export default function ProjectList() {
     <section className="flex flex-col gap-space-xl" id="work">
       {/* Section Header */}
       <div className="flex items-baseline justify-between border-b border-hairline-border pb-space-xs">
-        <div className="flex items-center gap-space-xs">
+        <div className="flex items-center gap-space-xs whitespace-nowrap">
           <span className="font-mono text-[13px] font-semibold tracking-wider text-primary">
             01 //
           </span>
@@ -14,8 +14,11 @@ export default function ProjectList() {
             Selected Work
           </h2>
         </div>
-        <span className="font-mono text-[11px] font-medium text-text-muted">
+        <span className="font-mono text-[11px] font-medium text-text-muted hidden sm:inline">
           [ 05 SYSTEMS DEPLOYED ]
+        </span>
+        <span className="font-mono text-[11px] font-medium text-text-muted sm:hidden">
+          5 projects
         </span>
       </div>
 
@@ -34,11 +37,11 @@ function ProjectItem({ project }: { project: Project }) {
     <article className="group py-space-lg border-b border-hairline-border flex flex-col gap-space-md hover:bg-surface-container-low/40 px-space-xs transition-colors">
       {/* Title Row */}
       <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-space-xs">
-        <div className="flex items-baseline gap-space-md">
+        <div className="flex items-baseline gap-space-md flex-wrap">
           <span className="font-mono text-[11px] font-medium text-text-muted">
             {project.number}
           </span>
-          <h3 className="font-sans text-[22px] font-medium text-primary tracking-tight leading-[30px]">
+          <h3 className="font-sans text-[20px] md:text-[22px] font-medium text-primary tracking-tight leading-[28px] md:leading-[30px]">
             {project.title}
           </h3>
           <span className="px-space-xs py-0.5 rounded-sm bg-surface-container font-mono text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">
@@ -74,7 +77,7 @@ function ProjectItem({ project }: { project: Project }) {
       </p>
 
       {/* Technology Tags */}
-      <div className="flex flex-wrap items-center gap-space-xs">
+      <div className="flex flex-wrap items-center gap-1.5">
         {project.technologies.map((tech) => (
           <span
             key={tech}

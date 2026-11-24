@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* ── Fonts ── */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  /* ── Typography ── */
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* ── Surface & Background ── */
+  /* ── Atelier Monolith Color Tokens ── */
   --color-surface-canvas: #FAFAFA;
   --color-surface: #f9f9fa;
   --color-surface-dim: #dadadb;
@@ -16,7 +16,6 @@
   --color-surface-container-high: #e8e8e9;
   --color-surface-container-highest: #e2e2e3;
 
-  /* ── Text & Surface-on ── */
   --color-on-surface: #1a1c1d;
   --color-on-surface-variant: #47464b;
   --color-primary: #000000;
@@ -25,21 +24,14 @@
   --color-on-secondary: #ffffff;
   --color-text-muted: #A1A1AA;
 
-  /* ── Accents ── */
   --color-terminal-success: #22C55E;
   --color-hairline-border: #E4E4E7;
   --color-primary-container: #1b1b1e;
   --color-on-primary-container: #858387;
   --color-secondary-container: #e3e1ec;
   --color-on-secondary-container: #63646c;
-  --color-outline: #77767b;
-  --color-outline-variant: #c8c5cb;
-  --color-inverse-surface: #2f3132;
-  --color-inverse-on-surface: #f0f1f2;
-  --color-error: #ba1a1a;
-  --color-on-error: #ffffff;
 
-  /* ── Spacing ── */
+  /* ── Spacing Tokens ── */
   --spacing-margin: 1.25rem;
   --spacing-margin-desktop: 4rem;
   --spacing-gutter: 1.5rem;
@@ -52,9 +44,10 @@
   --spacing-space-2xl: 5rem;
 }
 
-/* ── Base Resets ── */
+/* ── Base Reset & Editorial Typography ── */
 html {
   scroll-behavior: smooth;
+  background-color: #FAFAFA;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,26 +57,40 @@ html {
 }
 
 body {
-  background-color: var(--color-surface-canvas);
-  color: var(--color-on-surface);
+  background-color: #FAFAFA;
+  color: #1a1c1d;
   overscroll-behavior: none;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-::selection {
-  background-color: var(--color-surface-container-high);
-  color: var(--color-primary);
+/* Safe area padding utilities for mobile */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* Scrollbar hide */
+/* Hide scrollbar cleanly */
 ::-webkit-scrollbar {
   display: none;
 }
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
-/* ── Pulse animation for status dots ── */
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+/* Pulse animation for telemetry status beacons */
+@keyframes pulse-beacon {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
 }
 .animate-pulse-dot {
-  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: pulse-beacon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

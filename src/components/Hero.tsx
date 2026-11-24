@@ -1,10 +1,36 @@
+import Image from "next/image";
 import { personalInfo } from "@/lib/data";
 
 export default function Hero() {
   return (
     <section className="flex flex-col gap-space-lg pt-space-md">
-      {/* Status Meta Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-hairline-border">
+      {/* Mobile Top Avatar & Status (shown only on mobile < md) */}
+      <div className="flex items-center gap-space-md pb-2 md:hidden">
+        <div className="relative w-14 h-14 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0 shadow-sm border border-hairline-border">
+          <Image
+            src="/avatar.jpg"
+            alt="Manish profile portrait"
+            width={56}
+            height={56}
+            className="w-full h-full object-cover grayscale-[15%] contrast-[1.05]"
+            priority
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface w-fit">
+            <span className="w-1.5 h-1.5 rounded-full bg-terminal-success animate-pulse-dot" />
+            <span className="font-mono text-[11px] text-on-surface-variant font-medium">
+              Available for new opportunities
+            </span>
+          </div>
+          <span className="font-mono text-[11px] text-text-muted">
+            {personalInfo.location}
+          </span>
+        </div>
+      </div>
+
+      {/* Desktop Status Meta Bar (hidden on mobile, matches desktop screenshot) */}
+      <div className="hidden md:flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-hairline-border">
         <div className="flex items-center gap-space-xs">
           <span className="w-2 h-2 rounded-full bg-terminal-success animate-pulse-dot" />
           <span className="font-mono text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">
@@ -21,21 +47,22 @@ export default function Hero() {
         {/* Left Column */}
         <div className="lg:col-span-8 flex flex-col gap-space-md">
           <div className="flex flex-col gap-space-xs">
-            <span className="font-mono text-[13px] font-medium text-text-muted uppercase tracking-widest">
+            <span className="hidden md:block font-mono text-[13px] font-medium text-text-muted uppercase tracking-widest">
               {personalInfo.eyebrow}
             </span>
             <h1 className="font-sans text-[36px] md:text-[56px] font-semibold text-primary tracking-tight leading-[44px] md:leading-[64px]">
               Hi, I&apos;m {personalInfo.name}.
             </h1>
-            <p className="font-sans text-[22px] font-normal text-secondary tracking-tight leading-[30px]">
+            <p className="font-sans text-[18px] md:text-[22px] font-medium md:font-normal text-secondary tracking-tight leading-[26px] md:leading-[30px]">
               {personalInfo.role}
             </p>
           </div>
-          <p className="font-sans text-[17px] text-on-surface-variant leading-[28px] max-w-2xl">
+          <p className="font-sans text-[15px] md:text-[17px] text-on-surface-variant leading-[24px] md:leading-[28px] max-w-2xl">
             {personalInfo.introduction}
           </p>
-          {/* Social Links */}
-          <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
+
+          {/* Social Links Row */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-[13px] text-primary pt-space-xs">
             <SocialLink href={`mailto:${personalInfo.email}`} label="Email" />
             <Separator />
             <SocialLink href={personalInfo.github} label="GitHub" external />
@@ -46,17 +73,20 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Portrait + Metadata */}
-        <div className="lg:col-span-4 flex flex-col gap-space-md">
-          <div className="relative w-full aspect-square max-w-[240px] bg-surface-container-low overflow-hidden rounded">
-            <div className="w-full h-full bg-surface-container flex items-center justify-center text-text-muted">
-              <svg className="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-              </svg>
-            </div>
+        {/* Right Column: Portrait + Spec Highlights (Desktop) */}
+        <div className="hidden lg:flex lg:col-span-4 flex-col gap-space-md">
+          <div className="relative w-full aspect-square max-w-[240px] bg-surface-container-low overflow-hidden rounded border border-hairline-border group">
+            <Image
+              src="/portrait.jpg"
+              alt="Editorial portrait photograph of Manish, software engineer"
+              width={240}
+              height={240}
+              className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
+              priority
+            />
           </div>
           {/* Highlight Badges */}
-          <div className="flex flex-col gap-space-xs pt-space-xs">
+          <div className="flex flex-col gap-space-xs pt-space-xs max-w-[240px]">
             <MetaRow label="DEGREE" value={personalInfo.degree} />
             <MetaRow label="SHIPPED" value={personalInfo.shipped} />
             <MetaRow label="DISCIPLINE" value={personalInfo.discipline} />
@@ -78,7 +108,7 @@ function SocialLink({
 }) {
   return (
     <a
-      className="inline-flex items-center gap-space-xs font-mono text-[13px] font-medium text-primary hover:text-secondary transition-colors group"
+      className="inline-flex items-center gap-1 font-mono text-[13px] font-medium text-primary hover:text-secondary transition-colors group"
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
