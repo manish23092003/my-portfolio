@@ -90,6 +90,16 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <a
+            href={personalInfo.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[12px] text-on-surface-variant hover:text-primary transition-colors cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border border-hairline-border hover:border-primary/40 bg-surface-container-low"
+            title="Download Manish Soni's Resume"
+          >
+            <span>Resume</span>
+            <span className="text-[10px] text-text-muted">↗</span>
+          </a>
         </nav>
 
         {/* Right: Dark mode toggle & mobile hamburger */}
@@ -150,6 +160,20 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-left font-mono text-[14px] text-primary flex items-center justify-between py-2 border-b border-hairline-border/50"
+            >
+              <span className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.5V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>Download Resume</span>
+              </span>
+              <span>↗</span>
+            </a>
           </nav>
         </div>
       )}

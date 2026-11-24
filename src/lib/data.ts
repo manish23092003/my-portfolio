@@ -22,6 +22,7 @@ export const personalInfo = {
   availability: "Open to Work",
   email: "manishsoni135790@gmail.com",
   github: "https://github.com/manish23092003",
+  resumeUrl: "https://drive.google.com/file/d/1EewlTcO1PoI7IW-PCUs4b0RjH0JKA1Fs/view?usp=sharing",
   // Leave LinkedIn configurable until actual personal URL is provided
   linkedin: "https://linkedin.com",
   hasConfiguredLinkedIn: false, // Set to true once personal LinkedIn URL is supplied

@@ -84,8 +84,9 @@ export default function Contact() {
             </a>
           </div>
 
-          {/* Social Links */}
-          <div className="flex items-center justify-between px-space-xs text-[13px] pt-space-xs border-t border-hairline-border">
+          {/* Social & Resume Links */}
+          <div className="flex flex-wrap items-center justify-between gap-y-2 px-space-xs text-[13px] pt-space-xs border-t border-hairline-border">
+            <ContactLink href={personalInfo.resumeUrl} label="Download Resume" />
             <ContactLink href={personalInfo.github} label="GitHub Profile" />
             <ContactLink href={personalInfo.linkedin} label="LinkedIn Network" />
           </div>

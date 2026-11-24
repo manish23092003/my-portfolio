@@ -61,13 +61,31 @@ export default function Hero() {
             {personalInfo.introduction}
           </p>
 
-          {/* Social Links Row */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-[13px] text-primary pt-space-xs">
-            <SocialLink href={`mailto:${personalInfo.email}`} label="Email" />
-            <Separator />
-            <SocialLink href={personalInfo.github} label="GitHub" external />
-            <Separator />
-            <SocialLink href={personalInfo.linkedin} label="LinkedIn" external />
+          {/* Actions & Social Links Row */}
+          <div className="flex flex-wrap items-center gap-4 pt-space-xs">
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-mono text-[12px] md:text-[13px] font-medium tracking-wide hover:opacity-90 transition-opacity cursor-pointer group shadow-xs"
+              title="Download Manish Soni's Resume"
+            >
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.5V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span>Download Resume</span>
+              <span className="font-mono text-[11px] text-on-primary/70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                ↗
+              </span>
+            </a>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[13px] text-primary">
+              <SocialLink href={`mailto:${personalInfo.email}`} label="Email" />
+              <Separator />
+              <SocialLink href={personalInfo.github} label="GitHub" external />
+              <Separator />
+              <SocialLink href={personalInfo.linkedin} label="LinkedIn" external />
+            </div>
           </div>
         </div>
 
