@@ -23,9 +23,8 @@ export const personalInfo = {
   email: "manishsoni135790@gmail.com",
   github: "https://github.com/manish23092003",
   resumeUrl: "https://drive.google.com/file/d/1EewlTcO1PoI7IW-PCUs4b0RjH0JKA1Fs/view?usp=sharing",
-  // Leave LinkedIn configurable until actual personal URL is provided
-  linkedin: "https://linkedin.com",
-  hasConfiguredLinkedIn: false, // Set to true once personal LinkedIn URL is supplied
+  linkedin: "https://www.linkedin.com/in/manish-soni-089357245/",
+  hasConfiguredLinkedIn: true,
   certification: "AWS Cloud Practitioner Essentials",
   introduction:
     "I'm a Software Engineer focused on Java backend and full-stack development. I enjoy building practical applications, developing REST APIs and integrating AI capabilities into real-world products.",

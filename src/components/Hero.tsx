@@ -8,11 +8,12 @@ export default function Hero() {
       <div className="flex items-center gap-space-md pb-2 md:hidden">
         <div className="relative w-14 h-14 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0 shadow-sm border border-hairline-border">
           <Image
-            src="/avatar.jpg"
+            src="/manish-portfolio-portrait.jpg"
             alt={`${personalInfo.name} profile portrait`}
             width={56}
             height={56}
-            className="w-full h-full object-cover grayscale-[15%] contrast-[1.05]"
+            unoptimized
+            className="w-full h-full object-cover object-top scale-[2.0] origin-[50%_3%]"
             priority
           />
         </div>
@@ -91,13 +92,14 @@ export default function Hero() {
 
         {/* Right Column: Portrait + Real Metadata */}
         <div className="hidden lg:flex lg:col-span-4 flex-col gap-space-md">
-          <div className="relative w-full aspect-square max-w-[240px] bg-surface-container-low overflow-hidden rounded border border-hairline-border group">
+          <div className="relative w-full aspect-square max-w-[240px] bg-surface-container-low overflow-hidden rounded-lg border border-hairline-border group">
             <Image
-              src="/portrait.jpg"
+              src="/manish-portfolio-portrait.jpg"
               alt={`Portrait of ${personalInfo.name}, Software Engineer`}
               width={240}
               height={240}
-              className="w-full h-full object-cover grayscale contrast-105 group-hover:grayscale-0 transition-all duration-500"
+              unoptimized
+              className="w-full h-full object-cover object-top scale-[1.55] origin-[50%_4%]"
               priority
             />
           </div>
