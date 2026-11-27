@@ -211,12 +211,12 @@ export default function Achievements() {
                   <span className="w-1.5 h-1.5 rounded-full bg-terminal-success" />
                   {activeItem.badge}
                 </span>
-                <h1
+                <h2
                   id={headingId}
                   className="font-sans text-[15px] sm:text-[16px] font-medium text-primary truncate"
                 >
                   {activeItem.event} — {activeItem.evidenceLabel}
-                </h1>
+                </h2>
               </div>
               <button
                 type="button"
