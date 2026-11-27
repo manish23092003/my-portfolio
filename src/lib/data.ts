@@ -160,50 +160,37 @@ export interface JourneyItem {
   period: string;
   tag: string;
   title: string;
-  subtitle?: string;
-  description: string;
+  institution: string;
+  subtitle: string;
+  score: string;
+  highlight?: boolean;
 }
 
 export const journey: JourneyItem[] = [
   {
-    period: "2026",
-    tag: "AI & Web3",
-    title: "Built AgentFlow with AI & x402 Integration",
-    subtitle: "Algorand, Gemini API, PostgreSQL & Prisma",
-    description:
-      "Designed and built an autonomous procurement workflow where AI agents discover, evaluate, and purchase paid research data using x402 protocol payments on Algorand with human-in-the-loop approvals.",
+    period: "2019",
+    tag: "Class 10",
+    title: "Secondary Education",
+    institution: "Shri Swaminarayan Mission School",
+    subtitle: "Board: CBSE",
+    score: "Percentage: 67%",
   },
   {
-    period: "Nov 6, 2026",
-    tag: "Product Launch",
-    title: "Developed HabitHero using Fetch.ai",
-    subtitle: "Product Hunt Launch • Fetch.ai uAgents, Groq & Gemini",
-    description:
-      "Built an AI accountability and habit tracking companion integrating Fetch.ai uAgents, Groq, and Gemini for natural language check-ins, routine coaching, and adaptive streaks.",
-  },
-  {
-    period: "2026",
-    tag: "Full Stack",
-    title: "Developed & Deployed NeuraChat",
-    subtitle: "Full-Stack Deployment • React, Node.js, Express & AI APIs",
-    description:
-      "Engineered an AI-powered real-time chat application featuring streaming LLM responses, low-latency WebSocket communication, and responsive modern conversation state management.",
-  },
-  {
-    period: "2026",
-    tag: "Browser Ext",
-    title: "Published Copy Unlocker on Microsoft Edge Add-ons",
-    subtitle: "Microsoft Edge Add-ons • Manifest V3 & Local OCR",
-    description:
-      "Developed and published a privacy-first browser extension on the Microsoft Edge Add-ons store that restores selection and right-click on restricted web documentation and extracts text via local OCR.",
+    period: "2021",
+    tag: "Class 12",
+    title: "Higher Secondary Education",
+    institution: "Swami Vivekanand Govt. Model School, Siwana",
+    subtitle: "Board: CBSE",
+    score: "Percentage: 76.8%",
   },
   {
     period: "2022–2026",
-    tag: "Academics",
+    tag: "Graduation",
     title: "Bachelor of Engineering (B.E.)",
-    subtitle: "Information Science & Engineering • SMVIT, Bengaluru (VTU) • 8.51 CGPA",
-    description:
-      "Undergraduate engineering studies covering Data Structures, Algorithms, Operating Systems, Database Management Systems (DBMS), and Computer Networks.",
+    institution: "Sir M. Visvesvaraya Institute of Technology (SMVIT), Bengaluru",
+    subtitle: "Information Science & Engineering • Visvesvaraya Technological University (VTU)",
+    score: "8.51 CGPA",
+    highlight: true,
   },
 ];
 

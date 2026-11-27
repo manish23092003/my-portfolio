@@ -14,24 +14,28 @@ export default function Journey() {
           </h2>
         </div>
         <span className="font-mono text-[11px] font-medium text-text-muted hidden sm:inline">
-          [ CHRONOLOGY &amp; IMPACT ]
+          [ ACADEMIC TIMELINE ]
         </span>
         <span className="font-mono text-[11px] font-medium text-text-muted sm:hidden">
-          Chronology
+          Academics
         </span>
       </div>
 
-      {/* Timeline Entries */}
+      {/* Academic Timeline Entries */}
       <div className="flex flex-col">
-        {journey.map((item, i) => (
+        {journey.map((item) => (
           <div
-            key={i}
+            key={`${item.period}-${item.tag}`}
             className="grid grid-cols-1 md:grid-cols-12 gap-space-sm md:gap-space-md py-space-lg border-b border-hairline-border last:border-b-0"
           >
-            {/* Left: Date + Category Tag */}
+            {/* Left: Year + Stage Tag */}
             <div className="md:col-span-3 flex md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary/70 flex-shrink-0" />
+                <span
+                  className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                    item.highlight ? "bg-terminal-success" : "bg-primary/70"
+                  }`}
+                />
                 <span className="font-mono text-[13px] font-medium text-primary tabular-nums">
                   {item.period}
                 </span>
@@ -40,18 +44,31 @@ export default function Journey() {
                 {item.tag}
               </span>
             </div>
-            {/* Right: Content */}
-            <div className="md:col-span-9 flex flex-col gap-space-xs">
-              <h3 className="font-sans text-[18px] font-medium text-primary leading-[26px]">
-                {item.title}
-              </h3>
-              {item.subtitle && (
-                <p className="font-mono text-[12px] text-secondary">
-                  {item.subtitle}
-                </p>
-              )}
-              <p className="font-sans text-[15px] text-on-surface-variant leading-relaxed">
-                {item.description}
+
+            {/* Right: Qualification, Institution & Score */}
+            <div className="md:col-span-9 flex flex-col gap-1.5">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-2">
+                <h3 className="font-sans text-[18px] font-medium text-primary leading-[26px]">
+                  {item.title}
+                </h3>
+                <span
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm font-mono text-[11px] tracking-wide whitespace-nowrap w-fit ${
+                    item.highlight
+                      ? "bg-surface-container border border-primary/30 text-primary font-semibold"
+                      : "bg-surface-container-low border border-hairline-border text-on-surface-variant font-medium"
+                  }`}
+                >
+                  {item.highlight && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-terminal-success flex-shrink-0" />
+                  )}
+                  <span>{item.score}</span>
+                </span>
+              </div>
+              <p className="font-sans text-[15px] font-medium text-on-surface leading-snug">
+                {item.institution}
+              </p>
+              <p className="font-mono text-[12px] text-secondary">
+                {item.subtitle}
               </p>
             </div>
           </div>
