@@ -103,13 +103,14 @@ function ProjectItem({ project }: { project: Project }) {
       </div>
 
       {/* Small Project Screenshot Preview on Right */}
-      <div className="w-full sm:w-[190px] lg:w-[220px] aspect-[16/10] shrink-0 overflow-hidden rounded border border-hairline-border bg-surface-container-low shadow-sm relative group/preview">
+      <div className="w-full sm:w-[200px] lg:w-[240px] aspect-[21/10] shrink-0 overflow-hidden rounded-md border border-hairline-border bg-surface-container-low shadow-sm relative group/preview">
         <Image
           src={project.image}
           alt={`${project.title} interface preview`}
-          width={220}
-          height={138}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          width={1008}
+          height={480}
+          sizes="(max-width: 640px) 100vw, 240px"
+          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
       </div>

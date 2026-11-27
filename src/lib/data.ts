@@ -49,7 +49,7 @@ export const projects: Project[] = [
     description:
       "AI-powered real-time chat application with streaming LLM responses, low-latency messaging, and clean responsive conversations.",
     technologies: ["React", "JavaScript", "Node.js", "Express", "AI APIs", "WebSockets"],
-    image: "/projects/neurachat.svg",
+    image: "/projects/neurachat.png",
     primaryLink: { label: "Live Demo", url: "https://neura-chat-omega.vercel.app/" },
     githubLink: { label: "GitHub Code", url: "https://github.com/manish23092003/Neura-Chat" },
   },
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     description:
       "AI accountability and habit tracking companion featuring natural language routine check-ins, adaptive streaks, and autonomous uAgent guidance. Launched on Product Hunt on November 6, 2026.",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Express", "MongoDB", "Groq", "Gemini", "Fetch.ai"],
-    image: "/projects/habithero.svg",
+    image: "/projects/habithero.png",
     primaryLink: { label: "Live App", url: "https://habithero-taupe.vercel.app/" },
     githubLink: { label: "GitHub Code", url: "https://github.com/manish23092003/habithero-agent" },
   },
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     description:
       "Autonomous competitive intelligence platform investigating company web surfaces to discover direct rivals, extract live DOM capability & pricing data, and record verifiable market changes over time.",
     technologies: ["React 19", "Tailwind CSS", "Node.js", "Express", "SSE", "TinyFish SDK", "JSON Snapshots"],
-    image: "/projects/rivalradar.svg",
+    image: "/projects/rivalradar.png",
     primaryLink: { label: "Live Demo", url: "https://rivalradar-qhsb.vercel.app/" },
     githubLink: { label: "GitHub Code", url: "https://github.com/manish23092003/rivalradar" },
   },
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     description:
       "Autonomous AI research and procurement workflow that discovers, evaluates, and purchases paid research resources using x402 payments on Algorand with human-in-the-loop approvals.",
     technologies: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Gemini API", "Algorand", "x402 Protocol"],
-    image: "/projects/agentflow.svg",
+    image: "/projects/agentflow.png",
     primaryLink: { label: "Live Demo", url: "https://agentflow-web-self.vercel.app/" },
     githubLink: { label: "GitHub Code", url: "https://github.com/manish23092003/agentflow" },
   },
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     description:
       "Privacy-first browser extension designed to help users copy text from websites that artificially restrict selection, right-click, and contextual actions, featuring DOM overrides and local OCR.",
     technologies: ["JavaScript", "Web Extensions API", "DOM Injection", "Local OCR", "Manifest V3"],
-    image: "/projects/copyunlocker.svg",
+    image: "/projects/copyunlocker.png",
     primaryLink: {
       label: "Edge Add-ons",
       url: "https://microsoftedge.microsoft.com/addons/detail/copy-unlocker/hlhbgcjehehpkobhhmhejkekdmldjmgc",
