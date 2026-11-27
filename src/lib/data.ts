@@ -72,7 +72,7 @@ export const projects: Project[] = [
       "Autonomous competitive intelligence platform investigating company web surfaces to discover direct rivals, extract live DOM capability & pricing data, and record verifiable market changes over time.",
     technologies: ["React 19", "Tailwind CSS", "Node.js", "Express", "SSE", "TinyFish SDK", "JSON Snapshots"],
     image: "/projects/rivalradar.svg",
-    primaryLink: { label: "View Architecture", url: "https://github.com/manish23092003/rivalradar#readme" },
+    primaryLink: { label: "Live Demo", url: "https://rivalradar-qhsb.vercel.app/" },
     githubLink: { label: "GitHub Code", url: "https://github.com/manish23092003/rivalradar" },
   },
   {
@@ -83,7 +83,7 @@ export const projects: Project[] = [
       "Autonomous AI research and procurement workflow that discovers, evaluates, and purchases paid research resources using x402 payments on Algorand with human-in-the-loop approvals.",
     technologies: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Gemini API", "Algorand", "x402 Protocol"],
     image: "/projects/agentflow.svg",
-    primaryLink: { label: "Project Spec", url: "https://github.com/manish23092003/agentflow#readme" },
+    primaryLink: { label: "Live Demo", url: "https://agentflow-web-self.vercel.app/" },
     githubLink: { label: "GitHub Code", url: "https://github.com/manish23092003/agentflow" },
   },
   {
