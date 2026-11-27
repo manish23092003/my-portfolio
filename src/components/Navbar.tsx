@@ -12,12 +12,13 @@ export default function Navbar() {
     const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (stored === "dark" || (!stored && prefersDark)) {
-      document.documentElement.classList.add("dark");
-      setIsDark(true);
-    }
+    queueMicrotask(() => {
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const shouldBeDark = stored === "dark" || (!stored && prefersDark);
+      document.documentElement.classList.toggle("dark", shouldBeDark);
+      setIsDark(shouldBeDark);
+    });
 
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -51,16 +52,16 @@ export default function Navbar() {
           : "bg-surface-canvas/90 backdrop-blur-md"
       }`}
     >
-      <div className="h-16 max-w-5xl mx-auto px-margin md:px-margin-desktop flex items-center justify-between">
+      <div className="h-16 max-w-5xl mx-auto px-margin md:px-10 lg:px-margin-desktop flex items-center justify-between gap-space-md">
         {/* Left: Brand */}
-        <div className="flex items-center gap-space-md">
+        <div className="flex items-center gap-space-sm lg:gap-space-md shrink-0">
           <a
             href="#"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="group flex items-center gap-space-xs text-on-surface hover:text-primary transition-colors cursor-pointer"
+            className="group flex items-center gap-space-xs text-on-surface hover:text-primary transition-colors cursor-pointer whitespace-nowrap"
           >
             <span className="font-sans text-lg font-semibold tracking-tight text-primary">
               {personalInfo.name}
@@ -70,7 +71,7 @@ export default function Navbar() {
             </span>
           </a>
           {/* Availability Badge */}
-          <div className="hidden sm:flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-low border border-hairline-border/50">
+          <div className="hidden lg:flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-low border border-hairline-border/50 whitespace-nowrap shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-terminal-success animate-pulse-dot" />
             <span className="font-mono text-[11px] font-medium tracking-wide text-on-surface-variant">
               {personalInfo.availability}
@@ -79,7 +80,7 @@ export default function Navbar() {
         </div>
 
         {/* Center: Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-space-lg">
+        <nav className="hidden md:flex items-center gap-space-md lg:gap-space-lg">
           {navLinks.map((link) => (
             <a
               key={link.href}

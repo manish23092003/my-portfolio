@@ -1,15 +1,15 @@
 import { coreStack } from "@/lib/data";
 
 const stackIcons: Record<string, string> = {
-  Java: "☕",
-  JavaScript: "{JS}",
-  React: "⚛",
+  Java: "J",
+  JavaScript: "λ",
+  React: "⚛︎",
   "Node.js": "⬢",
-  "Express.js": "⚡",
-  SQL: "🗄",
-  MongoDB: "🍃",
+  "Express.js": "/",
+  SQL: "⌸",
+  MongoDB: "◈",
   "Git & GitHub": "⌥",
-  AWS: "☁",
+  AWS: "◩",
 };
 
 export default function CoreStack() {
@@ -60,7 +60,7 @@ export default function CoreStack() {
         {coreStack.map((item) => (
           <div
             key={item.name}
-            className="flex items-center gap-1.5 p-2.5 rounded bg-surface-container-low hover:bg-surface-container transition-colors min-w-0"
+            className="flex items-center gap-1.5 px-2 py-2.5 rounded bg-surface-container-low hover:bg-surface-container transition-colors min-w-0"
           >
             <span className="font-mono text-xs font-semibold text-primary flex-shrink-0">
               {stackIcons[item.name] || "•"}

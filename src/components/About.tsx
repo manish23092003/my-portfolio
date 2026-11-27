@@ -63,7 +63,12 @@ export default function About() {
         {/* Right: Authentic Background Prose */}
         <div className="lg:col-span-7 flex flex-col gap-space-md font-sans text-[15px] text-on-surface-variant leading-relaxed">
           {aboutParagraphs.map((p, i) => (
-            <p key={i}>{p}</p>
+            <p
+              key={i}
+              className={i === 0 ? "text-[16px] text-on-surface leading-[26px]" : undefined}
+            >
+              {p}
+            </p>
           ))}
           {/* Badge row */}
           <div className="pt-space-sm flex flex-wrap items-center gap-x-space-lg gap-y-2 text-[13px] text-primary font-medium">

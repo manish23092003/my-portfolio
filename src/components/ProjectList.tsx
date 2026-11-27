@@ -39,8 +39,8 @@ function ProjectItem({ project }: { project: Project }) {
       {/* Content Column */}
       <div className="flex flex-col gap-space-sm flex-1 min-w-0">
         {/* Title Row */}
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-space-xs">
-          <div className="flex items-baseline gap-space-md flex-wrap">
+        <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-space-xs">
+          <div className="flex items-baseline gap-space-sm sm:gap-space-md flex-wrap">
             <span className="font-mono text-[11px] font-medium text-text-muted">
               {project.number}
             </span>
@@ -53,9 +53,9 @@ function ProjectItem({ project }: { project: Project }) {
           </div>
 
           {/* Links */}
-          <div className="flex items-center gap-space-md pt-space-xs sm:pt-0">
+          <div className="flex items-center gap-space-md pt-space-xs lg:pt-0 shrink-0">
             <a
-              className="font-mono text-[11px] font-medium text-primary hover:text-secondary flex items-center gap-0.5 group/link cursor-pointer"
+              className="font-mono text-[11px] font-medium text-primary hover:text-secondary flex items-center gap-0.5 group/link cursor-pointer whitespace-nowrap"
               href={project.primaryLink.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -69,7 +69,7 @@ function ProjectItem({ project }: { project: Project }) {
               <>
                 <span className="text-text-muted/40 font-mono text-xs">/</span>
                 <a
-                  className="font-mono text-[11px] font-medium text-text-muted hover:text-primary flex items-center gap-0.5 group/link cursor-pointer"
+                  className="font-mono text-[11px] font-medium text-text-muted hover:text-primary flex items-center gap-0.5 group/link cursor-pointer whitespace-nowrap"
                   href={project.githubLink.url}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -102,18 +102,28 @@ function ProjectItem({ project }: { project: Project }) {
         </div>
       </div>
 
-      {/* Small Project Screenshot Preview on Right */}
-      <div className="w-full sm:w-[200px] lg:w-[240px] aspect-[21/10] shrink-0 overflow-hidden rounded-md border border-hairline-border bg-surface-container-low shadow-sm relative group/preview">
+      {/* Small Project Screenshot Preview on Right (clickable live demo) */}
+      <a
+        href={project.primaryLink.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${project.title} (${project.primaryLink.label})`}
+        title={`Open ${project.title} — ${project.primaryLink.label}`}
+        className="w-full md:w-[220px] lg:w-[248px] aspect-[21/10] shrink-0 overflow-hidden rounded-md border border-hairline-border hover:border-primary/40 bg-surface-container-low shadow-sm hover:shadow-md ring-1 ring-inset ring-black/5 dark:ring-white/10 relative group/preview block cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+      >
         <Image
           src={project.image}
           alt={`${project.title} interface preview`}
           width={1008}
           height={480}
-          sizes="(max-width: 640px) 100vw, 240px"
-          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          sizes="(max-width: 768px) 100vw, 248px"
+          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/preview:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-      </div>
+        <div className="absolute inset-0 bg-black/0 group-hover/preview:bg-black/10 transition-colors duration-300 pointer-events-none" />
+        <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-sm bg-primary/90 text-on-primary font-mono text-[10px] font-medium tracking-wide opacity-0 translate-y-0.5 group-hover/preview:opacity-100 group-hover/preview:translate-y-0 transition-all duration-200 pointer-events-none">
+          {project.primaryLink.label} ↗
+        </span>
+      </a>
     </article>
   );
 }

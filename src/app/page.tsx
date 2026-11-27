@@ -16,7 +16,7 @@ export default function Home() {
       <ScrollProgress />
       <Navbar />
 
-      <main className="w-full pt-16 bg-surface-canvas flex-1 pb-20 md:pb-0">
+      <main className="w-full pt-16 bg-surface-canvas flex-1">
         <div className="max-w-5xl mx-auto w-full px-margin md:px-margin-desktop py-space-xl flex flex-col gap-space-2xl">
           <Hero />
           <ProjectList />

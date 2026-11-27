@@ -16,7 +16,7 @@ export default function Contact() {
   }, []);
 
   return (
-    <section className="flex flex-col gap-space-xl pb-space-xl" id="contact">
+    <section className="flex flex-col gap-space-xl" id="contact">
       {/* Section Header */}
       <div className="flex items-baseline justify-between border-b border-hairline-border pb-space-xs">
         <div className="flex items-center gap-space-xs whitespace-nowrap">
@@ -85,10 +85,10 @@ export default function Contact() {
           </div>
 
           {/* Social & Resume Links */}
-          <div className="flex flex-wrap items-center justify-between gap-y-2 px-space-xs text-[13px] pt-space-xs border-t border-hairline-border">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-space-xs text-[13px] pt-space-xs border-t border-hairline-border">
             <ContactLink href={personalInfo.resumeUrl} label="Download Resume" />
-            <ContactLink href={personalInfo.github} label="GitHub Profile" />
-            <ContactLink href={personalInfo.linkedin} label="LinkedIn Network" />
+            <ContactLink href={personalInfo.github} label="GitHub" />
+            <ContactLink href={personalInfo.linkedin} label="LinkedIn" />
           </div>
         </div>
       </div>

@@ -152,7 +152,7 @@ export const coreStack: StackItem[] = [
   {
     name: "AWS",
     tag: "CLOUD",
-    description: "Cloud computing fundamentals & AWS Cloud Practitioner Essentials certified",
+    description: "Cloud computing fundamentals & AWS Cloud Practitioner Essentials",
   },
 ];
 
@@ -174,10 +174,10 @@ export const journey: JourneyItem[] = [
       "Designed and built an autonomous procurement workflow where AI agents discover, evaluate, and purchase paid research data using x402 protocol payments on Algorand with human-in-the-loop approvals.",
   },
   {
-    period: "2026",
+    period: "Nov 6, 2026",
     tag: "Product Launch",
     title: "Developed HabitHero using Fetch.ai",
-    subtitle: "Product Hunt Launch — November 6, 2026",
+    subtitle: "Product Hunt Launch • Fetch.ai uAgents, Groq & Gemini",
     description:
       "Built an AI accountability and habit tracking companion integrating Fetch.ai uAgents, Groq, and Gemini for natural language check-ins, routine coaching, and adaptive streaks.",
   },
@@ -185,7 +185,7 @@ export const journey: JourneyItem[] = [
     period: "2026",
     tag: "Full Stack",
     title: "Developed & Deployed NeuraChat",
-    subtitle: "React, Node.js, Express & AI APIs",
+    subtitle: "Full-Stack Deployment • React, Node.js, Express & AI APIs",
     description:
       "Engineered an AI-powered real-time chat application featuring streaming LLM responses, low-latency WebSocket communication, and responsive modern conversation state management.",
   },
@@ -193,7 +193,7 @@ export const journey: JourneyItem[] = [
     period: "2026",
     tag: "Browser Ext",
     title: "Published Copy Unlocker on Microsoft Edge Add-ons",
-    subtitle: "Manifest V3 & Local OCR",
+    subtitle: "Microsoft Edge Add-ons • Manifest V3 & Local OCR",
     description:
       "Developed and published a privacy-first browser extension on the Microsoft Edge Add-ons store that restores selection and right-click on restricted web documentation and extracts text via local OCR.",
   },
@@ -201,9 +201,9 @@ export const journey: JourneyItem[] = [
     period: "2022–2026",
     tag: "Academics",
     title: "Bachelor of Engineering (B.E.)",
-    subtitle: "Information Science & Engineering • 8.51 CGPA",
+    subtitle: "Information Science & Engineering • SMVIT, Bengaluru (VTU) • 8.51 CGPA",
     description:
-      "Sir M. Visvesvaraya Institute of Technology (SMVIT), Bengaluru — Visvesvaraya Technological University (VTU). Comprehensive foundations in Data Structures, Algorithms, Operating Systems, DBMS, and Computer Networks.",
+      "Undergraduate engineering studies covering Data Structures, Algorithms, Operating Systems, Database Management Systems (DBMS), and Computer Networks.",
   },
 ];
 
@@ -215,69 +215,69 @@ export interface CompetencyCategory {
 
 export const competencies: CompetencyCategory[] = [
   {
-    title: "Programming",
+    title: "Languages & CS Core",
     icon: "terminal",
     skills: [
-      "Java (Core & OOP)",
-      "JavaScript (ES6+)",
-      "C++",
-      "Object-Oriented Design",
+      "Object-Oriented Programming (Java, C++)",
+      "Modern JavaScript (ES6+) & TypeScript",
       "Data Structures & Algorithms",
+      "Asynchronous & Event-Driven Logic",
+      "Modular & Maintainable Code Design",
     ],
   },
   {
-    title: "Backend Development",
+    title: "Backend & API Engineering",
     icon: "dns",
     skills: [
-      "Java Backend Services",
-      "Node.js Runtime",
-      "Express.js Framework",
-      "RESTful API Architecture",
-      "Middleware & Error Handling",
+      "RESTful API Design & Routing",
+      "Authentication & JWT Authorization",
+      "Middleware Pipelines & Validation",
+      "Real-Time Streams (Socket.IO, SSE)",
+      "Structured Error Handling",
     ],
   },
   {
-    title: "Frontend Development",
+    title: "Frontend & UI Architecture",
     icon: "desktop_windows",
     skills: [
-      "React",
-      "HTML5 & Semantic Markup",
-      "CSS3 & Responsive Design",
-      "Tailwind CSS Layering",
-      "Interactive UI States",
+      "Component-Driven SPAs & State Hooks",
+      "Semantic HTML5 & Modern CSS3",
+      "Responsive Mobile-First Layouts",
+      "Tailwind CSS Design Systems",
+      "Accessible Interactive UI States",
     ],
   },
   {
-    title: "Database & Storage",
+    title: "Databases & Data Modeling",
     icon: "database",
     skills: [
-      "SQL (Relational Design)",
-      "PostgreSQL",
-      "MongoDB (Document Store)",
-      "Schema Design & Queries",
-      "Database Management (DBMS)",
+      "Relational Schema Design & Normalization",
+      "ACID Transactions & Query Optimization",
+      "Document Modeling & Aggregations",
+      "ORM Data Access (Prisma & PostgreSQL)",
+      "Database Management Systems (DBMS)",
     ],
   },
   {
-    title: "APIs & Integration",
+    title: "AI & External Integrations",
     icon: "hub",
     skills: [
-      "REST APIs Design & Consumption",
-      "JWT Authentication",
-      "Socket.IO & WebSockets",
-      "GenAI & LLM API Integration",
-      "Webhook Handling",
+      "GenAI & LLM API Orchestration",
+      "Streaming AI Response Pipelines",
+      "Autonomous Agent Workflows (Fetch.ai)",
+      "Protocol & Payment Flows (x402)",
+      "Browser Extension APIs (Manifest V3)",
     ],
   },
   {
-    title: "Tools & Cloud",
+    title: "Version Control & Cloud",
     icon: "verified",
     skills: [
-      "Git & GitHub Version Control",
+      "Branching Workflows & Pull Requests",
       "AWS Fundamentals",
-      "AWS Cloud Practitioner Certified",
-      "Prisma ORM",
-      "Testing & Clean Code Practices",
+      "AWS Cloud Practitioner Essentials",
+      "Environment & Deployment Setup",
+      "End-to-End Build Verification",
     ],
   },
 ];
@@ -294,22 +294,19 @@ export const aboutFoundation = {
   duration: "2022–2026",
   cgpa: "8.51 CGPA",
   certification: "AWS Cloud Practitioner Essentials",
-  text: "B.E. in Information Science & Engineering from Sir M. Visvesvaraya Institute of Technology (SMVIT), Bengaluru (VTU) • 8.51 CGPA (2022–2026). Certified in AWS Cloud Practitioner Essentials.",
+  text: "B.E. in Information Science & Engineering from Sir M. Visvesvaraya Institute of Technology (SMVIT), Bengaluru (VTU) • 8.51 CGPA (2022–2026). Completed AWS Cloud Practitioner Essentials.",
 };
 
 export const aboutParagraphs = [
-  "I'm a Software Engineer and Full Stack Developer with a background in Information Science and Engineering.",
-  "I enjoy developing applications that solve practical problems, from backend systems and REST APIs to interactive frontend experiences.",
-  "My technical interests include Java development, backend engineering, database management and AI-powered application development.",
-  "Through independent projects and hackathon experiences, I've explored building, deploying and improving real-world software products.",
-  "I'm currently looking for entry-level Software Engineer, Java Backend Developer and Full Stack Developer opportunities.",
+  "I'm a Software Engineer and Full Stack Developer with an Information Science & Engineering background, focused on Java backend development, database systems, and AI-powered applications.",
+  "Through independent builds and hackathons, I've taken projects from schema modeling and API design to production deployment—combining reliable server architecture with clean, usable interfaces.",
+  "I'm currently seeking entry-level Software Engineer, Java Backend Developer, and Full Stack Developer roles where I can contribute to production systems and continue growing as an engineer.",
 ];
 
 export const aboutBadges = [
   "Java Backend",
-  "Full Stack & REST APIs",
+  "REST APIs & Full Stack",
   "GenAI Integration",
-  "8.51 CGPA",
 ];
 
 export const contactInfo = {

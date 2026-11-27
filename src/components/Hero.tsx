@@ -44,14 +44,14 @@ export default function Hero() {
       </div>
 
       {/* Main Hero Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start pt-space-sm">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-space-lg lg:gap-space-xl items-start pt-space-sm">
         {/* Left Column */}
-        <div className="lg:col-span-8 flex flex-col gap-space-md">
+        <div className="md:col-span-8 flex flex-col gap-space-md">
           <div className="flex flex-col gap-space-xs">
             <span className="hidden md:block font-mono text-[13px] font-medium text-text-muted uppercase tracking-widest">
               {personalInfo.eyebrow}
             </span>
-            <h1 className="font-sans text-[36px] md:text-[56px] font-semibold text-primary tracking-tight leading-[44px] md:leading-[64px]">
+            <h1 className="font-sans text-[36px] md:text-[44px] lg:text-[56px] font-semibold text-primary tracking-tight leading-[44px] md:leading-[52px] lg:leading-[64px]">
               Hi, I&apos;m {personalInfo.name}.
             </h1>
             <p className="font-sans text-[17px] md:text-[20px] font-medium md:font-normal text-secondary tracking-tight leading-[26px] md:leading-[28px]">
@@ -91,8 +91,8 @@ export default function Hero() {
         </div>
 
         {/* Right Column: Portrait + Real Metadata */}
-        <div className="hidden lg:flex lg:col-span-4 flex-col gap-space-md">
-          <div className="relative w-full aspect-square max-w-[240px] bg-surface-container-low overflow-hidden rounded-lg border border-hairline-border group">
+        <div className="hidden md:flex md:col-span-4 flex-col gap-space-md">
+          <div className="relative w-full aspect-square max-w-[200px] lg:max-w-[240px] bg-surface-container-low overflow-hidden rounded-lg border border-hairline-border group">
             <Image
               src="/manish-portfolio-portrait.jpg"
               alt={`Portrait of ${personalInfo.name}, Software Engineer`}
@@ -104,7 +104,7 @@ export default function Hero() {
             />
           </div>
           {/* Authentic Metadata Badges */}
-          <div className="flex flex-col gap-space-xs pt-space-xs max-w-[240px]">
+          <div className="flex flex-col gap-space-xs pt-space-xs max-w-[200px] lg:max-w-[240px]">
             <MetaRow label="DEGREE" value="B.E. Information Science" />
             <MetaRow label="COLLEGE" value="SMVIT Bengaluru (VTU)" />
             <MetaRow label="ACADEMICS" value="8.51 CGPA (2022–2026)" />
@@ -145,9 +145,9 @@ function Separator() {
 
 function MetaRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between text-[13px] py-1 border-b border-hairline-border">
-      <span className="text-text-muted font-mono text-[11px] font-medium">{label}</span>
-      <span className="font-sans text-[13px] text-primary font-medium">{value}</span>
+    <div className="flex items-center justify-between gap-2 text-[13px] py-1 border-b border-hairline-border">
+      <span className="text-text-muted font-mono text-[11px] font-medium shrink-0">{label}</span>
+      <span className="font-sans text-[12px] lg:text-[13px] text-primary font-medium text-right whitespace-nowrap">{value}</span>
     </div>
   );
 }

@@ -26,14 +26,17 @@ export default function Journey() {
         {journey.map((item, i) => (
           <div
             key={i}
-            className="grid grid-cols-1 md:grid-cols-12 gap-space-sm md:gap-space-md py-space-lg border-b border-hairline-border"
+            className="grid grid-cols-1 md:grid-cols-12 gap-space-sm md:gap-space-md py-space-lg border-b border-hairline-border last:border-b-0"
           >
-            {/* Left: Date + Tag */}
-            <div className="md:col-span-3 flex md:flex-col justify-between md:justify-start gap-space-xs">
-              <span className="font-mono text-[13px] font-medium text-primary">
-                {item.period}
-              </span>
-              <span className="font-mono text-[11px] font-medium text-text-muted">
+            {/* Left: Date + Category Tag */}
+            <div className="md:col-span-3 flex md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary/70 flex-shrink-0" />
+                <span className="font-mono text-[13px] font-medium text-primary tabular-nums">
+                  {item.period}
+                </span>
+              </div>
+              <span className="md:ml-4 px-2 py-0.5 rounded-sm bg-surface-container-low border border-hairline-border/60 font-mono text-[11px] font-medium text-text-muted uppercase tracking-wider w-fit">
                 {item.tag}
               </span>
             </div>
@@ -43,7 +46,7 @@ export default function Journey() {
                 {item.title}
               </h3>
               {item.subtitle && (
-                <p className="font-sans text-[13px] text-text-muted">
+                <p className="font-mono text-[12px] text-secondary">
                   {item.subtitle}
                 </p>
               )}
