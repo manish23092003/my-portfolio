@@ -141,3 +141,14 @@ body {
 .animate-pulse-dot {
   animation: pulse-beacon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* ── Accessible Native Lightbox Dialog ── */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(4px);
+}

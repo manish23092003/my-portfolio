@@ -6,6 +6,7 @@ import CoreStack from "@/components/CoreStack";
 import About from "@/components/About";
 import Journey from "@/components/Journey";
 import Competencies from "@/components/Competencies";
+import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import MobileBottomNav from "@/components/MobileBottomNav";
@@ -24,6 +25,7 @@ export default function Home() {
           <About />
           <Journey />
           <Competencies />
+          <Achievements />
           <Contact />
         </div>
       </main>

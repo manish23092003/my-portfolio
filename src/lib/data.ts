@@ -303,6 +303,66 @@ export const contactInfo = {
   statusText: "Open to Work — Entry-level Software Engineer, Java Backend & Full Stack Developer roles.",
 };
 
+export interface Achievement {
+  id: string;
+  badge: string;
+  event: string;
+  award: string;
+  organizer: string;
+  date?: string;
+  location?: string;
+  metaRight: string;
+  recognition: string;
+  evidenceLabel: string;
+  partners: string[];
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
+  kind: "certificate" | "photo";
+}
+
+export const achievements: Achievement[] = [
+  {
+    id: "ignite-with-bangalore",
+    badge: "TOP 10",
+    event: "Ignite-with-Bangalore",
+    award: "Top 10 Participant — Certificate of Appreciation",
+    organizer: "Ignite Room",
+    metaRight: "Full-Day Hackathon",
+    recognition:
+      "Selected among the Top 10 participants in a full-day hackathon.",
+    evidenceLabel: "Certificate of Appreciation",
+    partners: ["TinyFish", "SLNG", "GitHub"],
+    image: "/achievements/ignite-bangalore-certificate.jpg",
+    imageWidth: 618,
+    imageHeight: 436,
+    imageAlt:
+      "Ignite-with-Bangalore Certificate of Appreciation presented to Manish Soni for Top 10 placement, organized by Ignite Room with partners TinyFish, SLNG, and GitHub",
+    kind: "certificate",
+  },
+  {
+    id: "nasiko-build-a-thon",
+    badge: "1ST RANK",
+    event: "Nasiko Build-A-Thon",
+    award: "1st Rank – AI Agent of the Day",
+    organizer: "Nasiko Labs",
+    date: "20 September 2026",
+    location: "HSR Layout, Bengaluru",
+    metaRight: "20 September 2026",
+    recognition:
+      "My AI agent secured first rank in the AI Agent of the Day category.",
+    evidenceLabel: "Event Photograph (With Goodies)",
+    partners: ["DronaHQ", "Anakin"],
+    image: "/achievements/nasiko-buildathon-photo.jpg",
+    imageWidth: 1024,
+    imageHeight: 768,
+    imageAlt:
+      "Manish Soni and fellow builders holding Nasiko Build-A-Thon event goodies in HSR Layout, Bengaluru, celebrating 1st Rank in AI Agent of the Day",
+    kind: "photo",
+  },
+];
+
 export const navLinks = [
   { label: "Work", href: "#work" },
   { label: "Stack", href: "#stack" },
