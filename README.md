@@ -1,4 +1,4 @@
-# Manish Soni — Atelier Monolith Portfolio
+# Manish Soni — Portfolio
 
 A high-performance, minimalist personal portfolio engineered with Next.js 16 (App Router), React 19, Turbopack, and Tailwind CSS 4. Built to showcase full-stack projects, Java backend systems, hackathon achievements, and software engineering competencies.
 
