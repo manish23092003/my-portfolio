@@ -22,9 +22,12 @@ export const personalInfo = {
   availability: "Open to Work",
   email: "manishsoni135790@gmail.com",
   github: "https://github.com/manish23092003",
-  resumeUrl: "https://drive.google.com/file/d/1EewlTcO1PoI7IW-PCUs4b0RjH0JKA1Fs/view?usp=sharing",
+  resumeUrl: "/Manish_Soni_Resume.pdf",
   linkedin: "https://www.linkedin.com/in/manish-soni-089357245/",
-  certification: "AWS Cloud Practitioner Essentials",
+  certifications: [
+    "AWS Educate – Introduction to Generative AI (2026)",
+    "Introduction to Data Science – Cisco Networking Academy (2025)",
+  ],
   introduction:
     "I'm a Software Engineer focused on Java backend and full-stack development. I enjoy building practical applications, developing REST APIs and integrating AI capabilities into real-world products.",
 };
@@ -136,7 +139,7 @@ export const coreStack: StackItem[] = [
   {
     name: "SQL",
     tag: "RDBMS",
-    description: "Relational schema design, normalization, ACID transactions & query optimization",
+    description: "PostgreSQL & MySQL schema design, normalization, ACID transactions & query optimization",
   },
   {
     name: "MongoDB",
@@ -151,7 +154,30 @@ export const coreStack: StackItem[] = [
   {
     name: "AWS",
     tag: "CLOUD",
-    description: "Cloud computing fundamentals & AWS Cloud Practitioner Essentials",
+    description: "AWS Educate (Generative AI), cloud fundamentals, Vercel & Render deployments",
+  },
+];
+
+export interface ExperienceItem {
+  period: string;
+  tag: string;
+  role: string;
+  company: string;
+  highlights: string[];
+}
+
+export const experiences: ExperienceItem[] = [
+  {
+    period: "Feb 2026 – May 2026",
+    tag: "Internship",
+    role: "Android Developer Intern",
+    company: "MindMatrix",
+    highlights: [
+      "Developed application modules and implemented features with a focus on functionality and reliability.",
+      "Integrated REST APIs for backend communication and seamless data exchange.",
+      "Tested application functionality, identified defects, and performed debugging to improve reliability.",
+      "Collaborated on development tasks and followed software development practices.",
+    ],
   },
 ];
 
@@ -206,8 +232,8 @@ export const competencies: CompetencyCategory[] = [
     skills: [
       "Object-Oriented Programming (Java, C++)",
       "Modern JavaScript (ES6+) & TypeScript",
-      "Data Structures & Algorithms",
-      "Asynchronous & Event-Driven Logic",
+      "Data Structures & Algorithms (DSA)",
+      "DBMS, SDLC & Problem Solving",
       "Modular & Maintainable Code Design",
     ],
   },
@@ -216,17 +242,17 @@ export const competencies: CompetencyCategory[] = [
     icon: "dns",
     skills: [
       "RESTful API Design & Routing",
+      "Node.js & Express.js Services",
       "Authentication & JWT Authorization",
-      "Middleware Pipelines & Validation",
+      "Postman, REST API Testing & Debugging",
       "Real-Time Streams (Socket.IO, SSE)",
-      "Structured Error Handling",
     ],
   },
   {
     title: "Frontend & UI Architecture",
     icon: "desktop_windows",
     skills: [
-      "Component-Driven SPAs & State Hooks",
+      "React.js Component-Driven SPAs",
       "Semantic HTML5 & Modern CSS3",
       "Responsive Mobile-First Layouts",
       "Tailwind CSS Design Systems",
@@ -237,11 +263,11 @@ export const competencies: CompetencyCategory[] = [
     title: "Databases & Data Modeling",
     icon: "database",
     skills: [
+      "PostgreSQL, MySQL & SQL Queries",
+      "MongoDB Document Modeling & Aggregations",
+      "Prisma ORM & Structured Data Models",
       "Relational Schema Design & Normalization",
       "ACID Transactions & Query Optimization",
-      "Document Modeling & Aggregations",
-      "ORM Data Access (Prisma & PostgreSQL)",
-      "Database Management Systems (DBMS)",
     ],
   },
   {
@@ -256,14 +282,14 @@ export const competencies: CompetencyCategory[] = [
     ],
   },
   {
-    title: "Version Control & Cloud",
+    title: "Tools, Cloud & Certifications",
     icon: "verified",
     skills: [
-      "Branching Workflows & Pull Requests",
-      "AWS Fundamentals",
-      "AWS Cloud Practitioner Essentials",
-      "Environment & Deployment Setup",
-      "End-to-End Build Verification",
+      "Git, GitHub & VS Code",
+      "AWS Educate – Intro to Generative AI (2026)",
+      "Intro to Data Science – Cisco (2025)",
+      "Vercel & Render Deployment",
+      "API Validation & Build Verification",
     ],
   },
 ];
@@ -279,13 +305,16 @@ export const aboutFoundation = {
   university: "Visvesvaraya Technological University (VTU)",
   duration: "2022–2026",
   cgpa: "8.51 CGPA",
-  certification: "AWS Cloud Practitioner Essentials",
-  text: "B.E. in Information Science & Engineering from Sir M. Visvesvaraya Institute of Technology (SMVIT), Bengaluru (VTU) • 8.51 CGPA (2022–2026). Completed AWS Cloud Practitioner Essentials.",
+  certifications: [
+    "AWS Educate – Introduction to Generative AI (2026)",
+    "Introduction to Data Science – Cisco Networking Academy (2025)",
+  ],
+  text: "B.E. in Information Science & Engineering from Sir M. Visvesvaraya Institute of Technology (SMVIT), Bengaluru (VTU) • 8.51 CGPA (2022–2026). Certified in AWS Educate – Introduction to Generative AI (2026) and Introduction to Data Science – Cisco Networking Academy (2025).",
 };
 
 export const aboutParagraphs = [
   "I'm a Software Engineer and Full Stack Developer with an Information Science & Engineering background, focused on Java backend development, database systems, and AI-powered applications.",
-  "Through independent builds and hackathons, I've taken projects from schema modeling and API design to production deployment—combining reliable server architecture with clean, usable interfaces.",
+  "Through industry internship experience, independent builds, and hackathons, I've taken projects from schema modeling and API design to production deployment—combining reliable server architecture with clean, usable interfaces.",
   "I'm currently seeking entry-level Software Engineer, Java Backend Developer, and Full Stack Developer roles where I can contribute to production systems and continue growing as an engineer.",
 ];
 

@@ -36,6 +36,7 @@ portfolio/
 │   │   ├── Competencies.tsx# Technical competency matrix
 │   │   ├── Contact.tsx     # Direct email transmission & socials
 │   │   ├── CoreStack.tsx   # Primary runtimes, languages & tools
+│   │   ├── Experience.tsx  # Industry & internship experience
 │   │   ├── Footer.tsx      # Semantic footer & navigation
 │   │   ├── Hero.tsx        # Profile header, role, status & quick links
 │   │   ├── Journey.tsx     # Academic history & milestones

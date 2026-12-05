@@ -12,7 +12,7 @@ export default function About() {
       <div className="flex items-baseline justify-between border-b border-hairline-border pb-space-xs">
         <div className="flex items-center gap-space-xs whitespace-nowrap">
           <span className="font-mono text-[13px] font-semibold tracking-wider text-primary">
-            03 //
+            04 //
           </span>
           <h2 className="font-mono text-[13px] uppercase tracking-wider text-primary font-medium">
             About
@@ -52,9 +52,13 @@ export default function About() {
                 <span>•</span>
                 <span className="text-primary font-medium">{aboutFoundation.cgpa}</span>
               </div>
-              <div className="mt-2 pt-2 border-t border-hairline-border/60 flex items-center gap-1.5 font-mono text-[11px] text-on-surface">
-                <span className="w-1.5 h-1.5 rounded-full bg-terminal-success" />
-                <span>{aboutFoundation.certification}</span>
+              <div className="mt-2 pt-2 border-t border-hairline-border/60 flex flex-col gap-1.5 font-mono text-[11px] text-on-surface">
+                {aboutFoundation.certifications.map((cert) => (
+                  <div key={cert} className="flex items-start gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-terminal-success mt-1.5 flex-shrink-0" />
+                    <span>{cert}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

@@ -2,6 +2,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProjectList from "@/components/ProjectList";
+import Experience from "@/components/Experience";
 import CoreStack from "@/components/CoreStack";
 import About from "@/components/About";
 import Journey from "@/components/Journey";
@@ -21,6 +22,7 @@ export default function Home() {
         <div className="max-w-5xl mx-auto w-full px-margin md:px-margin-desktop py-space-xl flex flex-col gap-space-2xl">
           <Hero />
           <ProjectList />
+          <Experience />
           <CoreStack />
           <About />
           <Journey />

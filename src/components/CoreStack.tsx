@@ -19,7 +19,7 @@ export default function CoreStack() {
       <div className="flex items-baseline justify-between border-b border-hairline-border pb-space-xs">
         <div className="flex items-center gap-space-xs whitespace-nowrap">
           <span className="font-mono text-[13px] font-semibold tracking-wider text-primary">
-            02 //
+            03 //
           </span>
           <h2 className="font-mono text-[13px] uppercase tracking-wider text-primary font-medium">
             Core Stack
